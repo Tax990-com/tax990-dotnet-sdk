@@ -3,9 +3,6 @@ using Tax990.SDK.Models;
 
 namespace Tax990.SDK.Responses;
 
-/// <summary>
-/// A successfully processed record.
-/// </summary>
 public class SuccessRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -25,11 +22,14 @@ public class SuccessRecord
 
     [JsonPropertyName("UpdatedTs")]
     public string? UpdatedTs { get; set; }
+
+    [JsonPropertyName("ReturnNumber")]
+    public string? ReturnNumber { get; set; }
+
+    [JsonPropertyName("Message")]
+    public string? Message { get; set; }
 }
 
-/// <summary>
-/// A record that failed processing.
-/// </summary>
 public class ErrorRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -48,9 +48,6 @@ public class ErrorRecord
     public List<StructuredError>? Errors { get; set; }
 }
 
-/// <summary>
-/// A record returned from get/list operations with full business and form data.
-/// </summary>
 public class GetSuccessRecord : SuccessRecord
 {
     [JsonPropertyName("Business")]
@@ -60,9 +57,6 @@ public class GetSuccessRecord : SuccessRecord
     public GetForm990NDetails? Form990N { get; set; }
 }
 
-/// <summary>
-/// Form 990-N details as returned by get/list operations.
-/// </summary>
 public class GetForm990NDetails
 {
     [JsonPropertyName("TaxYear")]
@@ -87,9 +81,6 @@ public class GetForm990NDetails
     public PrincipalOfficer? PrincipalOfficer { get; set; }
 }
 
-/// <summary>
-/// Validation result for a record.
-/// </summary>
 public class ValidateSuccessRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -102,9 +93,6 @@ public class ValidateSuccessRecord
     public List<ValidationWarning>? Warnings { get; set; }
 }
 
-/// <summary>
-/// A record that failed validation.
-/// </summary>
 public class ValidateErrorRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -117,9 +105,6 @@ public class ValidateErrorRecord
     public List<ValidationWarning>? Errors { get; set; }
 }
 
-/// <summary>
-/// A validation warning or error detail.
-/// </summary>
 public class ValidationWarning
 {
     [JsonPropertyName("ErrorCode")]
@@ -132,9 +117,6 @@ public class ValidationWarning
     public string? Message { get; set; }
 }
 
-/// <summary>
-/// Transmit result for a record.
-/// </summary>
 public class TransmitSuccessRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -150,9 +132,6 @@ public class TransmitSuccessRecord
     public string? StatusTs { get; set; }
 }
 
-/// <summary>
-/// A record that failed transmission.
-/// </summary>
 public class TransmitErrorRecord
 {
     [JsonPropertyName("SequenceId")]
@@ -168,9 +147,6 @@ public class TransmitErrorRecord
     public string? ErrorMessage { get; set; }
 }
 
-/// <summary>
-/// PDF URL for a record.
-/// </summary>
 public class PDFRecord
 {
     [JsonPropertyName("RecordId")]
@@ -180,9 +156,6 @@ public class PDFRecord
     public string? PDFUrl { get; set; }
 }
 
-/// <summary>
-/// PDF generation error for a record.
-/// </summary>
 public class PDFErrorRecord
 {
     [JsonPropertyName("RecordId")]
@@ -192,9 +165,6 @@ public class PDFErrorRecord
     public string? Message { get; set; }
 }
 
-/// <summary>
-/// Response from the getPDF endpoint.
-/// </summary>
 public class PDFResponse
 {
     [JsonPropertyName("StatusCode")]
@@ -217,4 +187,55 @@ public class PDFResponse
 
     [JsonPropertyName("Errors")]
     public List<PDFErrorRecord>? Errors { get; set; }
+}
+
+public class UtilityResponse<T>
+{
+    [JsonPropertyName("StatusCode")]
+    public int StatusCode { get; set; }
+
+    [JsonPropertyName("StatusMessage")]
+    public string? StatusMessage { get; set; }
+
+    [JsonPropertyName("Data")]
+    public T? Data { get; set; }
+}
+
+public class PingResponse
+{
+    [JsonPropertyName("StatusCode")]
+    public int StatusCode { get; set; }
+
+    [JsonPropertyName("Message")]
+    public string? Message { get; set; }
+}
+
+public class NonprofitsResponse
+{
+    [JsonPropertyName("StatusCode")]
+    public int StatusCode { get; set; }
+
+    [JsonPropertyName("StatusMessage")]
+    public string? StatusMessage { get; set; }
+
+    [JsonPropertyName("OrganizationDetail")]
+    public OrganizationDetail? OrganizationDetail { get; set; }
+}
+
+public class OrganizationDetail
+{
+    [JsonPropertyName("EIN")]
+    public string? EIN { get; set; }
+
+    [JsonPropertyName("OrganizationNm")]
+    public string? OrganizationNm { get; set; }
+
+    [JsonPropertyName("City")]
+    public string? City { get; set; }
+
+    [JsonPropertyName("State")]
+    public string? State { get; set; }
+
+    [JsonPropertyName("Country")]
+    public string? Country { get; set; }
 }

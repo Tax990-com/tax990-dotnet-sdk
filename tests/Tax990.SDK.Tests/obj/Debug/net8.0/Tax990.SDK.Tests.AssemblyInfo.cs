@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Tax990.SDK.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1136859813515702e02320c7de1efb48aaded05d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b1563c19b3721c90e77c9ed163f035ebd2c1a9c7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Tax990.SDK.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Tax990.SDK.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

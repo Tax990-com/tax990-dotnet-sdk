@@ -2,9 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace Tax990.SDK.Responses;
 
-/// <summary>
-/// Standard API response envelope.
-/// </summary>
 public class ApiResponse<TSuccess, TError>
 {
     [JsonPropertyName("StatusCode")]
@@ -29,9 +26,6 @@ public class ApiResponse<TSuccess, TError>
     public List<StructuredError>? Errors { get; set; }
 }
 
-/// <summary>
-/// Container for success and error records.
-/// </summary>
 public class Form990NRecordsEnvelope<TSuccess, TError>
 {
     [JsonPropertyName("SuccessRecords")]
@@ -41,9 +35,6 @@ public class Form990NRecordsEnvelope<TSuccess, TError>
     public List<TError>? ErrorRecords { get; set; }
 }
 
-/// <summary>
-/// A structured error from the API.
-/// </summary>
 public class StructuredError
 {
     [JsonPropertyName("Classification")]

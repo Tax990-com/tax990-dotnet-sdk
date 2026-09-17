@@ -2,9 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace Tax990.SDK.Models;
 
-/// <summary>
-/// Organization/business details for a 990-N filing.
-/// </summary>
 public class Business
 {
     [JsonPropertyName("BusinessId")]

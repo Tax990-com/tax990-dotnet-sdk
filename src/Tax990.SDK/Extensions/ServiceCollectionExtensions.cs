@@ -7,14 +7,8 @@ using Tax990.SDK.Interfaces;
 
 namespace Tax990.SDK.Extensions;
 
-/// <summary>
-/// Extension methods for registering the Tax990 SDK with dependency injection.
-/// </summary>
 public static class ServiceCollectionExtensions
 {
-    /// <summary>
-    /// Registers the Tax990 SDK services with the dependency injection container.
-    /// </summary>
     public static IServiceCollection AddTax990Sdk(this IServiceCollection services, Action<Tax990Configuration> configure)
     {
         var config = new Tax990Configuration();
@@ -34,7 +28,7 @@ public static class ServiceCollectionExtensions
                 BaseAddress = new Uri(oauthUrl),
                 Timeout = TimeSpan.FromMilliseconds(config.TimeoutMs)
             };
-            oauthHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/0.1.0");
+            oauthHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/2.0.0");
             return new OAuthClient(oauthHttpClient, config);
         });
 
@@ -44,7 +38,7 @@ public static class ServiceCollectionExtensions
         {
             client.BaseAddress = new Uri(apiUrl);
             client.Timeout = TimeSpan.FromMilliseconds(config.TimeoutMs);
-            client.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/0.1.0");
+            client.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/2.0.0");
         })
         .AddHttpMessageHandler(sp => new AuthorizationHandler(sp.GetRequiredService<TokenManager>()))
         .AddHttpMessageHandler<CorrelationIdHandler>();
@@ -59,6 +53,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IForm990NClient>(sp => sp.GetRequiredService<ITax990Client>().Form990N);
         services.AddSingleton<IOrganizationClient>(sp => sp.GetRequiredService<ITax990Client>().Organizations);
         services.AddSingleton<IFilingStatusClient>(sp => sp.GetRequiredService<ITax990Client>().FilingStatus);
+        services.AddSingleton<IUtilityClient>(sp => sp.GetRequiredService<ITax990Client>().Utility);
+        services.AddSingleton<INonprofitsClient>(sp => sp.GetRequiredService<ITax990Client>().Nonprofits);
 
         return services;
     }

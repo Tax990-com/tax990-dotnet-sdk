@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Tax990.SDK</name>
+    </assembly>
+    <members>
+        <member name="P:Tax990.SDK.Clients.Tax990Client.Form990N">
+            <inheritdoc />
+        </member>
+        <member name="P:Tax990.SDK.Clients.Tax990Client.Organizations">
+            <inheritdoc />
+        </member>
+        <member name="P:Tax990.SDK.Clients.Tax990Client.FilingStatus">
+            <inheritdoc />
+        </member>
+        <member name="P:Tax990.SDK.Clients.Tax990Client.Utility">
+            <inheritdoc />
+        </member>
+        <member name="P:Tax990.SDK.Clients.Tax990Client.Nonprofits">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

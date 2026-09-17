@@ -8,11 +8,10 @@
     ".NETCoreApp,Version=v8.0": {
       "Tax990.SDK.Tests/1.0.0": {
         "dependencies": {
-          "Microsoft.NET.Test.Sdk": "17.11.1",
+          "Microsoft.NET.Test.Sdk": "17.8.0",
           "Moq": "4.20.72",
-          "RichardSzalay.MockHttp": "7.0.0",
-          "System.IdentityModel.Tokens.Jwt": "8.3.0",
-          "Tax990.SDK": "0.1.0",
+          "Tax990.SDK": "2.0.0",
+          "coverlet.collector": "6.0.2",
           "xunit": "2.9.2",
           "xunit.runner.visualstudio": "2.8.2"
         },
@@ -31,11 +30,12 @@
           }
         }
       },
-      "Microsoft.CodeCoverage/17.11.1": {
+      "coverlet.collector/6.0.2": {},
+      "Microsoft.CodeCoverage/17.8.0": {
         "runtime": {
           "lib/netcoreapp3.1/Microsoft.VisualStudio.CodeCoverage.Shim.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.424.36701"
+            "fileVersion": "17.800.623.45702"
           }
         }
       },
@@ -233,28 +233,29 @@
           }
         }
       },
-      "Microsoft.NET.Test.Sdk/17.11.1": {
+      "Microsoft.NET.Test.Sdk/17.8.0": {
         "dependencies": {
-          "Microsoft.CodeCoverage": "17.11.1",
-          "Microsoft.TestPlatform.TestHost": "17.11.1"
+          "Microsoft.CodeCoverage": "17.8.0",
+          "Microsoft.TestPlatform.TestHost": "17.8.0"
         }
       },
-      "Microsoft.TestPlatform.ObjectModel/17.11.1": {
+      "Microsoft.TestPlatform.ObjectModel/17.8.0": {
         "dependencies": {
+          "NuGet.Frameworks": "6.5.0",
           "System.Reflection.Metadata": "1.6.0"
         },
         "runtime": {
           "lib/netcoreapp3.1/Microsoft.TestPlatform.CoreUtilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/Microsoft.TestPlatform.PlatformAbstractions.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           }
         },
         "resources": {
@@ -338,31 +339,31 @@
           }
         }
       },
-      "Microsoft.TestPlatform.TestHost/17.11.1": {
+      "Microsoft.TestPlatform.TestHost/17.8.0": {
         "dependencies": {
-          "Microsoft.TestPlatform.ObjectModel": "17.11.1",
+          "Microsoft.TestPlatform.ObjectModel": "17.8.0",
           "Newtonsoft.Json": "13.0.1"
         },
         "runtime": {
           "lib/netcoreapp3.1/Microsoft.TestPlatform.CommunicationUtilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/Microsoft.TestPlatform.CrossPlatEngine.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/Microsoft.TestPlatform.Utilities.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/Microsoft.VisualStudio.TestPlatform.Common.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           },
           "lib/netcoreapp3.1/testhost.dll": {
             "assemblyVersion": "15.0.0.0",
-            "fileVersion": "17.1100.124.45402"
+            "fileVersion": "17.800.23.55801"
           }
         },
         "resources": {
@@ -504,11 +505,11 @@
           }
         }
       },
-      "RichardSzalay.MockHttp/7.0.0": {
+      "NuGet.Frameworks/6.5.0": {
         "runtime": {
-          "lib/net6.0/RichardSzalay.MockHttp.dll": {
-            "assemblyVersion": "7.0.0.0",
-            "fileVersion": "7.0.0.0"
+          "lib/netstandard2.0/NuGet.Frameworks.dll": {
+            "assemblyVersion": "6.5.0.154",
+            "fileVersion": "6.5.0.154"
           }
         }
       },
@@ -531,18 +532,6 @@
             "assetType": "runtime",
             "assemblyVersion": "6.0.0.0",
             "fileVersion": "6.0.21.52210"
-          }
-        }
-      },
-      "System.IdentityModel.Tokens.Jwt/8.3.0": {
-        "dependencies": {
-          "Microsoft.IdentityModel.JsonWebTokens": "8.3.0",
-          "Microsoft.IdentityModel.Tokens": "8.3.0"
-        },
-        "runtime": {
-          "lib/net8.0/System.IdentityModel.Tokens.Jwt.dll": {
-            "assemblyVersion": "8.3.0.0",
-            "fileVersion": "8.3.0.51204"
           }
         }
       },
@@ -600,7 +589,7 @@
         }
       },
       "xunit.runner.visualstudio/2.8.2": {},
-      "Tax990.SDK/0.1.0": {
+      "Tax990.SDK/2.0.0": {
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "8.0.2",
           "Microsoft.Extensions.Http": "8.0.1",
@@ -611,8 +600,8 @@
         },
         "runtime": {
           "Tax990.SDK.dll": {
-            "assemblyVersion": "0.1.0.0",
-            "fileVersion": "0.1.0.0"
+            "assemblyVersion": "2.0.0.0",
+            "fileVersion": "2.0.0.0"
           }
         }
       }
@@ -631,12 +620,19 @@
       "path": "castle.core/5.1.1",
       "hashPath": "castle.core.5.1.1.nupkg.sha512"
     },
-    "Microsoft.CodeCoverage/17.11.1": {
+    "coverlet.collector/6.0.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-nPJqrcA5iX+Y0kqoT3a+pD/8lrW/V7ayqnEJQsTonSoPz59J8bmoQhcSN4G8+UJ64Hkuf0zuxnfuj2lkHOq4cA==",
-      "path": "microsoft.codecoverage/17.11.1",
-      "hashPath": "microsoft.codecoverage.17.11.1.nupkg.sha512"
+      "sha512": "sha512-bJShQ6uWRTQ100ZeyiMqcFlhP7WJ+bCuabUs885dJiBEzMsJMSFr7BOyeCw4rgvQokteGi5rKQTlkhfQPUXg2A==",
+      "path": "coverlet.collector/6.0.2",
+      "hashPath": "coverlet.collector.6.0.2.nupkg.sha512"
+    },
+    "Microsoft.CodeCoverage/17.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-KC8SXWbGIdoFVdlxKk9WHccm0llm9HypcHMLUUFabRiTS3SO2fQXNZfdiF3qkEdTJhbRrxhdRxjL4jbtwPq4Ew==",
+      "path": "microsoft.codecoverage/17.8.0",
+      "hashPath": "microsoft.codecoverage.17.8.0.nupkg.sha512"
     },
     "Microsoft.Extensions.Configuration/8.0.0": {
       "type": "package",
@@ -757,26 +753,26 @@
       "path": "microsoft.identitymodel.tokens/8.3.0",
       "hashPath": "microsoft.identitymodel.tokens.8.3.0.nupkg.sha512"
     },
-    "Microsoft.NET.Test.Sdk/17.11.1": {
+    "Microsoft.NET.Test.Sdk/17.8.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-U3Ty4BaGoEu+T2bwSko9tWqWUOU16WzSFkq6U8zve75oRBMSLTBdMAZrVNNz1Tq12aCdDom9fcOcM9QZaFHqFg==",
-      "path": "microsoft.net.test.sdk/17.11.1",
-      "hashPath": "microsoft.net.test.sdk.17.11.1.nupkg.sha512"
+      "sha512": "sha512-BmTYGbD/YuDHmApIENdoyN1jCk0Rj1fJB0+B/fVekyTdVidr91IlzhqzytiUgaEAzL1ZJcYCme0MeBMYvJVzvw==",
+      "path": "microsoft.net.test.sdk/17.8.0",
+      "hashPath": "microsoft.net.test.sdk.17.8.0.nupkg.sha512"
     },
-    "Microsoft.TestPlatform.ObjectModel/17.11.1": {
+    "Microsoft.TestPlatform.ObjectModel/17.8.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-E2jZqAU6JeWEVsyOEOrSW1o1bpHLgb25ypvKNB/moBXPVsFYBPd/Jwi7OrYahG50J83LfHzezYI+GaEkpAotiA==",
-      "path": "microsoft.testplatform.objectmodel/17.11.1",
-      "hashPath": "microsoft.testplatform.objectmodel.17.11.1.nupkg.sha512"
+      "sha512": "sha512-AYy6vlpGMfz5kOFq99L93RGbqftW/8eQTqjT9iGXW6s9MRP3UdtY8idJ8rJcjeSja8A18IhIro5YnH3uv1nz4g==",
+      "path": "microsoft.testplatform.objectmodel/17.8.0",
+      "hashPath": "microsoft.testplatform.objectmodel.17.8.0.nupkg.sha512"
     },
-    "Microsoft.TestPlatform.TestHost/17.11.1": {
+    "Microsoft.TestPlatform.TestHost/17.8.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-DnG+GOqJXO/CkoqlJWeDFTgPhqD/V6VqUIL3vINizCWZ3X+HshCtbbyDdSHQQEjrc2Sl/K3yaxX6s+5LFEdYuw==",
-      "path": "microsoft.testplatform.testhost/17.11.1",
-      "hashPath": "microsoft.testplatform.testhost.17.11.1.nupkg.sha512"
+      "sha512": "sha512-9ivcl/7SGRmOT0YYrHQGohWiT5YCpkmy/UEzldfVisLm6QxbLaK3FAJqZXI34rnRLmqqDCeMQxKINwmKwAPiDw==",
+      "path": "microsoft.testplatform.testhost/17.8.0",
+      "hashPath": "microsoft.testplatform.testhost.17.8.0.nupkg.sha512"
     },
     "Moq/4.20.72": {
       "type": "package",
@@ -792,12 +788,12 @@
       "path": "newtonsoft.json/13.0.1",
       "hashPath": "newtonsoft.json.13.0.1.nupkg.sha512"
     },
-    "RichardSzalay.MockHttp/7.0.0": {
+    "NuGet.Frameworks/6.5.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-QwnauYiaywp65QKFnP+wvgiQ2D8Pv888qB2dyfd7MSVDF06sIvxqASenk+RxsWybyyt+Hu1Y251wQxpHTv3UYg==",
-      "path": "richardszalay.mockhttp/7.0.0",
-      "hashPath": "richardszalay.mockhttp.7.0.0.nupkg.sha512"
+      "sha512": "sha512-QWINE2x3MbTODsWT1Gh71GaGb5icBz4chS8VYvTgsBnsi8esgN6wtHhydd7fvToWECYGq7T4cgBBDiKD/363fg==",
+      "path": "nuget.frameworks/6.5.0",
+      "hashPath": "nuget.frameworks.6.5.0.nupkg.sha512"
     },
     "System.Diagnostics.EventLog/6.0.0": {
       "type": "package",
@@ -805,13 +801,6 @@
       "sha512": "sha512-lcyUiXTsETK2ALsZrX+nWuHSIQeazhqPphLfaRxzdGaG93+0kELqpgEHtwWOlQe7+jSFnKwaCAgL4kjeZCQJnw==",
       "path": "system.diagnostics.eventlog/6.0.0",
       "hashPath": "system.diagnostics.eventlog.6.0.0.nupkg.sha512"
-    },
-    "System.IdentityModel.Tokens.Jwt/8.3.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-9GESpDG0Zb17HD5mBW/uEWi2yz/uKPmCthX2UhyLnk42moGH2FpMgXA2Y4l2Qc7P75eXSUTA6wb/c9D9GSVkzw==",
-      "path": "system.identitymodel.tokens.jwt/8.3.0",
-      "hashPath": "system.identitymodel.tokens.jwt.8.3.0.nupkg.sha512"
     },
     "System.Reflection.Metadata/1.6.0": {
       "type": "package",
@@ -876,7 +865,7 @@
       "path": "xunit.runner.visualstudio/2.8.2",
       "hashPath": "xunit.runner.visualstudio.2.8.2.nupkg.sha512"
     },
-    "Tax990.SDK/0.1.0": {
+    "Tax990.SDK/2.0.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""

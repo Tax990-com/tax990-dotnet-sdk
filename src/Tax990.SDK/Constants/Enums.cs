@@ -1,23 +1,15 @@
 namespace Tax990.SDK.Constants;
 
-/// <summary>
-/// IRS filing status identifiers.
-/// </summary>
-public enum FilingStatusId
+public static class FilingStatusId
 {
-    InProgress = 1,
-    Transmitted = 2,
-    Accepted = 3,
-    Rejected = 4
+    public const string Created = "CREATED";
+    public const string Validated = "VALIDATED";
+    public const string Transmitted = "TRANSMITTED";
+    public const string Accepted = "ACCEPTED";
+    public const string Rejected = "REJECTED";
 }
 
-/// <summary>
-/// Supported IRS form types.
-/// </summary>
-public enum FormType
+public static class FormType
 {
-    Form990 = 1,
-    Form990EZ = 2,
-    Form990N = 3,
-    Form990PF = 4
+    public const string Form990N = "990N";
 }

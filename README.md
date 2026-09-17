@@ -1,10 +1,53 @@
-# Tax990 .NET SDK
+# Tax990 .NET SDK 2.0
 
-Official .NET SDK for the Tax990 Public API. File Form 990-N (e-Postcard) electronically with the IRS.
+## Overview
 
-## Requirements
+The Tax990 .NET SDK 2.0.x is a .NET 8 integration package for the Tax990 Public API. It enables
+businesses and software providers to integrate IRS Form 990-N e-filing directly into their
+applications, without hand-rolling OAuth, request signing, or response parsing.
 
-- .NET 8.0 or later
+This SDK provides:
+
+- **`Tax990Client`** — a single entry point exposing typed clients for Form 990-N filing, utility
+  ID lookups, and nonprofit organization lookups
+- **Automatic OAuth 2.0 token management** — signs and refreshes access tokens transparently
+  between calls
+- **Dependency Injection support** — a ready-made `IServiceCollection` extension for ASP.NET Core
+  apps
+- **Strongly-typed requests and responses** — no raw JSON handling required
+
+A separate React UI ([`../frontend`](../frontend)) is included in this repository as a shared
+playground for exercising any of the four language SDKs side by side. See
+[`../UI_INTEGRATION.md`](../UI_INTEGRATION.md) for how to wire this SDK up to it, and
+[`../TESTING.md`](../TESTING.md) for the full test walkthrough.
+
+🔗 Full API Reference: [developer.tax990.com](https://developer.tax990.com)
+
+## Project Structure
+
+```
+dotnet/
+├── src/
+│   └── Tax990.SDK/
+│       ├── Authentication/        # OAuthClient, TokenManager
+│       ├── Clients/                # Tax990Client, Form990NClient, UtilityClient, NonprofitsClient, ...
+│       ├── Configuration/          # Tax990Configuration
+│       ├── Constants/              # Environments, Enums
+│       ├── Exceptions/             # Tax990Exception
+│       ├── Extensions/             # ServiceCollectionExtensions (DI)
+│       ├── Helpers/                # AuthorizationHandler, CorrelationIdHandler, EinValidator, WebhookVerifier
+│       ├── Interfaces/             # ITax990Client, IForm990NClient, IUtilityClient, INonprofitsClient, ...
+│       ├── Models/                 # Address, Business, Form990NData, ...
+│       ├── Requests/                # CreateForm990NRequest, UpdateForm990NRequest, ...
+│       ├── Responses/               # ApiResponse<T,E>, Records
+│       └── Serialization/          # JsonOptions
+├── samples/
+│   ├── BasicSample/                # Minimal console app using Tax990Client directly
+│   └── AdvancedSample/             # Larger walkthrough
+├── tests/
+│   └── Tax990.SDK.Tests/           # xUnit test suite
+└── Tax990.SDK.sln
+```
 
 ## Installation
 
@@ -12,10 +55,11 @@ Official .NET SDK for the Tax990 Public API. File Form 990-N (e-Postcard) electr
 dotnet add package Tax990.SDK
 ```
 
-Or add to your `.csproj`:
+Or, to build from source inside this repository:
 
-```xml
-<PackageReference Include="Tax990.SDK" Version="0.1.0" />
+```bash
+cd dotnet
+dotnet build Tax990.SDK.sln
 ```
 
 ## Quick Start
@@ -23,238 +67,151 @@ Or add to your `.csproj`:
 ```csharp
 using Tax990.SDK.Clients;
 using Tax990.SDK.Configuration;
-using Tax990.SDK.Models;
-using Tax990.SDK.Requests;
 
-using var client = new Tax990Client(new Tax990Configuration
+var client = new Tax990Client(new Tax990Configuration
 {
-    ClientId = "YOUR_CLIENT_ID",
-    ClientSecret = "YOUR_CLIENT_SECRET",
-    UserToken = "YOUR_USER_TOKEN",
-    Environment = "production"
+    ClientId = Environment.GetEnvironmentVariable("TAX990_CLIENT_ID")!,
+    ClientSecret = Environment.GetEnvironmentVariable("TAX990_CLIENT_SECRET")!,
+    UserToken = Environment.GetEnvironmentVariable("TAX990_USER_TOKEN")!,
+    // API and OAuth URLs are read from TAX990_API_URL / TAX990_OAUTH_URL env vars
 });
 
-var response = await client.Form990N.CreateAsync(new CreateForm990NRequest
-{
-    Form990NRecords = new List<Form990NRecord>
-    {
-        new()
-        {
-            Business = new Business
-            {
-                BusinessNm = "Example Nonprofit",
-                EIN = "12-3456789",
-                IsForeign = false,
-                USAddress = new USAddress
-                {
-                    Address1 = "100 Main St",
-                    City = "Austin",
-                    State = "TX",
-                    ZipCd = "78701"
-                }
-            },
-            Form990N = new Form990NData
-            {
-                SequenceId = "1",
-                TaxYr = "2024",
-                TaxPeriodBeginDt = "01/01/2024",
-                TaxPeriodEndDt = "12/31/2024",
-                IsGrossReceiptsUnder50K = true,
-                IsOrganizationTerminated = false,
-                PrincipalOfficer = new PrincipalOfficer
-                {
-                    OfficerNm = "Jane Doe",
-                    IsForeign = false,
-                    USAddress = new USAddress
-                    {
-                        Address1 = "100 Main St",
-                        City = "Austin",
-                        State = "TX",
-                        ZipCd = "78701"
-                    }
-                }
-            }
-        }
-    }
-});
-
-Console.WriteLine($"Submission ID: {response.SubmissionId}");
+var ping = await client.Utility.PingAsync();
+Console.WriteLine(ping);
 ```
 
-## Configuration
-
-| Property | Type | Default | Description |
-|----------|------|---------|-------------|
-| `ClientId` | `string` | required | Client ID issued by Tax990 |
-| `ClientSecret` | `string` | required | Client secret issued by Tax990 |
-| `UserToken` | `string` | required | User token issued by Tax990 |
-| `Environment` | `string` | `"sandbox"` | `"production"` or `"sandbox"` |
-| `ApiUrl` | `string?` | `null` | Override API base URL |
-| `OAuthUrl` | `string?` | `null` | Override OAuth base URL |
-| `TimeoutMs` | `int` | `30000` | HTTP timeout in milliseconds |
-
-## Authentication
-
-The SDK handles authentication automatically:
-
-1. Signs a JWS (JSON Web Signature) locally using your `ClientSecret` with HS256
-2. Exchanges the JWS for an access token via the OAuth endpoint
-3. Caches the token and auto-refreshes before expiry (30-second buffer)
-4. Attaches `Authorization: Bearer <token>` to all API requests
-
-You do not need to manage tokens manually.
-
-## Dependency Injection
+### Using with ASP.NET Core (Dependency Injection)
 
 ```csharp
-using Tax990.SDK.Extensions;
-
-services.AddTax990Sdk(options =>
+builder.Services.AddTax990Sdk(config =>
 {
-    options.ClientId = "YOUR_CLIENT_ID";
-    options.ClientSecret = "YOUR_CLIENT_SECRET";
-    options.UserToken = "YOUR_USER_TOKEN";
-    options.Environment = "production";
+    config.ClientId = builder.Configuration["Tax990:ClientId"]!;
+    config.ClientSecret = builder.Configuration["Tax990:ClientSecret"]!;
+    config.UserToken = builder.Configuration["Tax990:UserToken"]!;
+    config.Environment = "sandbox";
 });
 
-// Then inject:
-public class MyService
+// Anywhere in your app:
+public class FilingService(IForm990NClient form990n)
 {
-    private readonly ITax990Client _client;
-
-    public MyService(ITax990Client client)
-    {
-        _client = client;
-    }
+    public Task<ApiResponse<SuccessRecord, ErrorRecord>> CreateAsync(CreateForm990NRequest request)
+        => form990n.CreateAsync(request);
 }
 ```
 
-## API Reference
+## Available API Modules
 
-### `client.Form990N`
+### Authentication
 
-| Method | Description |
-|--------|-------------|
-| `CreateAsync(request, idempotencyKey?)` | Create new 990-N returns |
-| `UpdateAsync(request)` | Update existing returns |
-| `GetAsync(params)` | Get a specific return |
-| `ListAsync(params)` | List returns |
-| `DeleteAsync(params)` | Delete returns |
-| `ValidateAsync(params)` | Validate against IRS rules |
-| `TransmitAsync(request)` | Submit to the IRS |
-| `GetPDFAsync(params)` | Get PDF download URLs |
-| `StatusAsync(params)` | Check IRS filing status |
+Handled automatically. `Tax990Client` signs a JWS locally with `ClientSecret`, exchanges it for an
+access token against the OAuth endpoint, and caches/refreshes it before expiry — no manual token
+handling required.
 
-### `client.Organizations`
+### Form 990-N (`client.Form990N`)
 
-| Method | Description |
-|--------|-------------|
-| `ListAsync(params)` | List organizations |
-| `GetAsync(params)` | Get organization details |
+Create, validate, and transmit IRS Form 990-N e-Postcard filings.
 
-### `client.FilingStatus`
+| Method | Endpoint | Description |
+|---|---|---|
+| `CreateAsync(CreateForm990NRequest, idempotencyKey?)` | `POST /v1/form990n/create` | Create and save a new Form 990-N filing |
+| `UpdateAsync(UpdateForm990NRequest)` | `POST /v1/form990n/update` | Update an existing filing |
+| `GetAsync(GetForm990NParams)` | `GET /v1/form990n/get` | Retrieve a saved filing by SubmissionId |
+| `ListAsync(ListForm990NParams)` | `GET /v1/form990n/list` | Paginated list of filings |
+| `DeleteAsync(DeleteForm990NParams)` | `DELETE /v1/form990n/delete` | Delete an untransmitted filing |
+| `ValidateAsync(ValidateForm990NParams)` | `GET /v1/form990n/validate` | Validate records before transmit |
+| `TransmitAsync(TransmitForm990NRequest)` | `POST /v1/form990n/transmit` | E-file to the IRS |
+| `GetPDFAsync(GetPDFParams)` | `GET /v1/form990n/getPDF` | Download filing PDF copies |
+| `StatusAsync(StatusParams)` | `GET /v1/form990n/status` | Check IRS acknowledgement status |
 
-| Method | Description |
-|--------|-------------|
-| `GetAsync(params)` | Check filing status |
+**Key fields:** `TaxYr`, `TaxPeriodBeginDt`/`EndDt`, `IsGrossReceiptsUnder50K`,
+`IsOrganizationTerminated`, `PrincipalOfficer`, `Business.USAddress`/`ForeignAddress`.
 
-All methods accept `CancellationToken cancellationToken = default` as the last parameter.
+### Utility (`client.Utility`)
+
+Health checks and cross-reference ID lookups.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `PingAsync()` | `GET /v1/utility/ping` | Health check |
+| `GetAllSubmissionIdAsync()` | `GET /v1/utility/getAllSubmissionId` | Get all submission IDs |
+| `GetSubmissionIdByBusinessIdAsync(businessId)` | `GET /v1/utility/getSubmissionIdByBusinessId` | Look up submission by business ID |
+| `GetSubmissionIdByRecordIdAsync(recordId)` | `GET /v1/utility/getSubmissionIdByRecordId` | Look up submission by record ID |
+| `GetRecordIdsAsync()` | `GET /v1/utility/getRecordIds` | Get all record IDs |
+| `GetRecordIdBySubmissionIdAsync(submissionId)` | `GET /v1/utility/getRecordIdBySubmissionId` | Get records for a submission |
+| `GetRecordDetailBySubmissionIdAsync(submissionId)` | `GET /v1/utility/getRecordDetailBySubmissionId` | Get record details for a submission |
+| `GetAllBusinessIdAsync()` | `GET /v1/utility/getAllBusinessId` | Get all business IDs |
+| `GetBusinessIdBySubmissionIdAsync(submissionId)` | `GET /v1/utility/getBusinessIdBySubmissionId` | Get business ID for a submission |
+
+### Nonprofits (`client.Nonprofits`)
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GetOrganizationDetailsByEINAsync(ein)` | `GET /v1/nonprofits/getOrganizationDetailsByEIN` | Look up nonprofit organization details by EIN |
+
+Also available: `client.Organizations` (business-entity queries over the same Form 990-N data) and
+`client.FilingStatus` (a status-only convenience wrapper).
+
+## Environment Variables
+
+Set these in `dotnet/bridge/.env` (loaded automatically by the bridge via `DotNetEnv`) or export them in your shell.
+
+| Variable | Required | Description |
+|---|---|---|
+| `TAX990_CLIENT_ID` | ✅ | OAuth client identifier |
+| `TAX990_CLIENT_SECRET` | ✅ | OAuth client secret, used to sign the JWS |
+| `TAX990_USER_TOKEN` | ✅ | OAuth audience token for this client |
+| `TAX990_API_URL` | ✅ | Public API base URL (e.g. `https://api.tax990.com`) |
+| `TAX990_OAUTH_URL` | ✅ | OAuth API base URL (e.g. `https://oauth.tax990.com`) |
+
+`Tax990Configuration.ApiUrl` / `OAuthUrl` can be set directly to override the env vars at the call site.
+
+## Typical Workflow
+
+1. **Instantiate** → `new Tax990Client(config)`
+2. **Create a filing** → `Form990N.CreateAsync(request)` → store the returned `SubmissionId`
+3. **Validate (optional)** → `Form990N.ValidateAsync(...)` to catch errors before transmit
+4. **Review a draft** → `Form990N.GetPDFAsync(...)` for a pre-transmission preview
+5. **Transmit** → `Form990N.TransmitAsync(...)` to e-file with the IRS
+6. **Track status** → `Form990N.StatusAsync(...)` for acknowledgement status
+7. **Look up organizations** → `Nonprofits.GetOrganizationDetailsByEINAsync(ein)` as needed
 
 ## Error Handling
 
-The SDK throws typed exceptions for different error scenarios:
+All API errors surface as `Tax990Exception`, carrying the response `StatusCode`, `StatusNm`, and a
+structured `Errors` list:
 
 ```csharp
 try
 {
-    var response = await client.Form990N.CreateAsync(request);
-}
-catch (ValidationException ex)
-{
-    // 400 - Validation errors
-    foreach (var error in ex.Errors)
-    {
-        Console.WriteLine($"[{error.Code}] {error.Field}: {error.Message}");
-    }
-}
-catch (AuthenticationException ex)
-{
-    // 401 - Authentication failed
-}
-catch (ApiNotFoundException ex)
-{
-    // 404 - Resource not found
-}
-catch (RateLimitException ex)
-{
-    // 429 - Rate limit exceeded
-}
-catch (ServerException ex)
-{
-    // 5xx - Server error
+    await client.Form990N.CreateAsync(request);
 }
 catch (Tax990Exception ex)
 {
-    // Base class for all SDK exceptions
-    Console.WriteLine($"Code: {ex.Code}, HTTP: {ex.HttpStatusCode}, Correlation: {ex.CorrelationId}");
+    Console.WriteLine($"{ex.StatusCode} {ex.StatusNm}: {ex.Message}");
 }
 ```
 
-## Exception Hierarchy
-
-```
-Tax990Exception
-  AuthenticationException     (401)
-  ValidationException         (400, includes structured errors)
-  RateLimitException          (429)
-  ApiNotFoundException        (404)
-  ServerException             (5xx)
-```
-
-## Utilities
-
-### EIN Validation
-
-```csharp
-using Tax990.SDK.Helpers;
-
-bool isValid = EinValidator.Validate("12-3456789");    // true
-string formatted = EinValidator.Format("123456789");   // "12-3456789"
-```
-
-### Webhook Signature Verification
-
-```csharp
-using Tax990.SDK.Helpers;
-
-bool isValid = WebhookVerifier.Verify(
-    secret: "your-webhook-secret",
-    payload: rawRequestBody,
-    signature: signatureFromHeader);
-```
-
-## Best Practices
-
-- **Use dependency injection** in ASP.NET Core applications for proper `HttpClient` lifetime management
-- **Always use `CancellationToken`** for timeout and cancellation support
-- **Dispose the client** when using the constructor directly (use `using` statement)
-- **Use idempotency keys** for create operations to prevent duplicate submissions
-- **Handle specific exceptions** rather than catching the base `Tax990Exception`
-- **Store credentials securely** using user secrets, Azure Key Vault, or similar services
-
-## Running Tests
+## Testing
 
 ```bash
 cd dotnet
-dotnet test
+dotnet test tests/Tax990.SDK.Tests/Tax990.SDK.Tests.csproj
 ```
 
-## Samples
+## Documentation
 
-- **BasicSample**: Direct client usage with create, error handling
-- **AdvancedSample**: Dependency injection, cancellation tokens, utility methods
+🔗 [Tax990 Public API Docs](https://developer.tax990.com)
 
-```bash
-cd dotnet/samples/BasicSample
-dotnet run
-```
+## Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Runtime | .NET 8 |
+| HTTP | `HttpClient` + `IHttpClientFactory` |
+| Auth | OAuth 2.0 Bearer tokens, JWS (HS256) via `Microsoft.IdentityModel.JsonWebTokens` |
+| DI | `Microsoft.Extensions.DependencyInjection` |
+| Tests | xUnit, Moq |
+
+## License
+
+MIT — internal SDK for Tax990 Public API integration.

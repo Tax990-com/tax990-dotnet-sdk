@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "0skggm5zkVE=",
+  "dgSpecHash": "Ho/TdC9k7u4=",
   "success": true,
-  "projectFilePath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
+  "projectFilePath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\sts895\\.nuget\\packages\\microsoft.extensions.configuration\\8.0.0\\microsoft.extensions.configuration.8.0.0.nupkg.sha512",
     "C:\\Users\\sts895\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",

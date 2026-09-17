@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj": {}
+    "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj": {}
   },
   "projects": {
-    "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj": {
-      "version": "0.1.0",
+    "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj": {
+      "version": "2.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
+        "projectUniqueName": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
         "projectName": "Tax990.SDK",
-        "projectPath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
+        "projectPath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\Tax990.SDK.csproj",
         "packagesPath": "C:\\Users\\sts895\\.nuget\\packages\\",
-        "outputPath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk\\dotnet\\src\\Tax990.SDK\\obj\\",
+        "outputPath": "D:\\Projects\\SPAN-Enterprises\\Public API\\tax990-sdk-2.0\\dotnet\\src\\Tax990.SDK\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

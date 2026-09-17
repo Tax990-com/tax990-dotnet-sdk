@@ -1,13 +1,9 @@
-using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Tax990.SDK.Serialization;
 
 namespace Tax990.SDK.Helpers;
 
-/// <summary>
-/// Internal typed HTTP client that wraps HttpClient with serialization and error mapping.
-/// </summary>
 internal class Tax990HttpClient
 {
     private readonly HttpClient _httpClient;

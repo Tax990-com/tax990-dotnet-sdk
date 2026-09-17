@@ -2,9 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace Tax990.SDK.Models;
 
-/// <summary>
-/// US postal address.
-/// </summary>
 public class USAddress
 {
     [JsonPropertyName("Address1")]
@@ -23,9 +20,6 @@ public class USAddress
     public string? ZipCd { get; set; }
 }
 
-/// <summary>
-/// Foreign postal address.
-/// </summary>
 public class ForeignAddress
 {
     [JsonPropertyName("Address1")]

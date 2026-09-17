@@ -2,9 +2,6 @@ using System.Text.Json.Serialization;
 
 namespace Tax990.SDK.Models;
 
-/// <summary>
-/// Principal officer information.
-/// </summary>
 public class PrincipalOfficer
 {
     [JsonPropertyName("OfficerNm")]
@@ -20,9 +17,6 @@ public class PrincipalOfficer
     public ForeignAddress? ForeignAddress { get; set; }
 }
 
-/// <summary>
-/// Form 990-N filing data.
-/// </summary>
 public class Form990NData
 {
     [JsonPropertyName("SequenceId")]
@@ -53,9 +47,6 @@ public class Form990NData
     public PrincipalOfficer? PrincipalOfficer { get; set; }
 }
 
-/// <summary>
-/// A complete 990-N record containing business and form data.
-/// </summary>
 public class Form990NRecord
 {
     [JsonPropertyName("Business")]

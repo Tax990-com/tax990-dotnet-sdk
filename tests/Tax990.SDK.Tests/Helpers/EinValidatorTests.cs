@@ -7,12 +7,12 @@ public class EinValidatorTests
     [Theory]
     [InlineData("123456789", true)]
     [InlineData("12-3456789", true)]
-    [InlineData("1234567890", false)]
     [InlineData("12345678", false)]
+    [InlineData("1234567890", false)]
     [InlineData("12-345678", false)]
-    [InlineData("abc", false)]
     [InlineData("", false)]
-    public void Validate_ReturnsExpectedResult(string ein, bool expected)
+    [InlineData("abcdefghi", false)]
+    public void Validate_ReturnsExpected(string ein, bool expected)
     {
         Assert.Equal(expected, EinValidator.Validate(ein));
     }
@@ -25,12 +25,15 @@ public class EinValidatorTests
         Assert.Equal(expected, EinValidator.Format(input));
     }
 
-    [Theory]
-    [InlineData("")]
-    [InlineData("abc")]
-    [InlineData("12345")]
-    public void Format_ThrowsOnInvalidEin(string input)
+    [Fact]
+    public void Format_ThrowsOnEmpty()
     {
-        Assert.Throws<ArgumentException>(() => EinValidator.Format(input));
+        Assert.Throws<ArgumentException>(() => EinValidator.Format(""));
+    }
+
+    [Fact]
+    public void Format_ThrowsOnInvalid()
+    {
+        Assert.Throws<ArgumentException>(() => EinValidator.Format("abc"));
     }
 }

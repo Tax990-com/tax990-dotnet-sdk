@@ -1,8 +1,5 @@
 namespace Tax990.SDK.Helpers;
 
-/// <summary>
-/// Delegating handler that attaches a correlation ID to every outgoing request.
-/// </summary>
 internal class CorrelationIdHandler : DelegatingHandler
 {
     private const string HeaderName = "x-correlation-id";

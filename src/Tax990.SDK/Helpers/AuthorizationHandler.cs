@@ -3,9 +3,6 @@ using Tax990.SDK.Authentication;
 
 namespace Tax990.SDK.Helpers;
 
-/// <summary>
-/// Delegating handler that attaches a Bearer token to every outgoing request.
-/// </summary>
 internal class AuthorizationHandler : DelegatingHandler
 {
     private readonly TokenManager _tokenManager;

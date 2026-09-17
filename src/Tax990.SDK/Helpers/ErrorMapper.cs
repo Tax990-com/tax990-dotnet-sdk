@@ -33,7 +33,6 @@ internal static class ErrorMapper
         }
         catch (JsonException)
         {
-            // Body is not JSON — use defaults
         }
 
         return statusCode switch

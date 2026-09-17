@@ -9,7 +9,7 @@
     <RootNamespace>Tax990.SDK</RootNamespace>
     <AssemblyName>Tax990.SDK</AssemblyName>
     <PackageId>Tax990.SDK</PackageId>
-    <Version>0.1.0</Version>
+    <Version>2.0.0</Version>
     <Authors>Tax990</Authors>
     <Description>Official .NET SDK for Tax990 Public API - File Form 990-N electronically</Description>
     <PackageTags>tax990;irs;990-n;e-filing;tax</PackageTags>

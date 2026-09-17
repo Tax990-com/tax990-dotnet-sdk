@@ -5,9 +5,6 @@ using Tax990.SDK.Interfaces;
 
 namespace Tax990.SDK.Clients;
 
-/// <summary>
-/// Main client for the Tax990 Public API.
-/// </summary>
 public class Tax990Client : ITax990Client, IDisposable
 {
     private readonly HttpClient _oauthHttpClient;
@@ -23,9 +20,12 @@ public class Tax990Client : ITax990Client, IDisposable
     /// <inheritdoc />
     public IFilingStatusClient FilingStatus { get; }
 
-    /// <summary>
-    /// Create a new Tax990Client with the provided configuration.
-    /// </summary>
+    /// <inheritdoc />
+    public IUtilityClient Utility { get; }
+
+    /// <inheritdoc />
+    public INonprofitsClient Nonprofits { get; }
+
     public Tax990Client(Tax990Configuration config)
     {
         config.Validate();
@@ -36,7 +36,7 @@ public class Tax990Client : ITax990Client, IDisposable
             BaseAddress = new Uri(oauthUrl),
             Timeout = TimeSpan.FromMilliseconds(config.TimeoutMs)
         };
-        _oauthHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/0.1.0");
+        _oauthHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/2.0.0");
 
         var oauthClient = new OAuthClient(_oauthHttpClient, config);
         var tokenManager = new TokenManager(oauthClient);
@@ -54,17 +54,16 @@ public class Tax990Client : ITax990Client, IDisposable
             BaseAddress = new Uri(apiUrl),
             Timeout = TimeSpan.FromMilliseconds(config.TimeoutMs)
         };
-        _apiHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/0.1.0");
+        _apiHttpClient.DefaultRequestHeaders.Add("User-Agent", "Tax990-SDK-DotNet/2.0.0");
 
         var httpClient = new Tax990HttpClient(_apiHttpClient);
         Form990N = new Form990NClient(httpClient);
         Organizations = new OrganizationClient(httpClient);
         FilingStatus = new FilingStatusClient(httpClient);
+        Utility = new UtilityClient(httpClient);
+        Nonprofits = new NonprofitsClient(httpClient);
     }
 
-    /// <summary>
-    /// Create a Tax990Client using pre-configured HttpClient instances (for DI scenarios).
-    /// </summary>
     internal Tax990Client(HttpClient apiHttpClient)
     {
         _oauthHttpClient = null!;
@@ -74,6 +73,8 @@ public class Tax990Client : ITax990Client, IDisposable
         Form990N = new Form990NClient(httpClient);
         Organizations = new OrganizationClient(httpClient);
         FilingStatus = new FilingStatusClient(httpClient);
+        Utility = new UtilityClient(httpClient);
+        Nonprofits = new NonprofitsClient(httpClient);
     }
 
     public void Dispose()
